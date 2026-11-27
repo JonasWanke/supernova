@@ -193,11 +193,13 @@ const _verticalLine = ' │ ';
 const _middleCorner = ' ├─';
 const _bottomCorner = ' └─';
 
+/// Prints the [record] for humans, truncating a very long message or data.
 void printLogPretty(LogRecord record, [void Function(String) print = print]) {
   const indent = '  ';
   final output = StringBuffer();
+  final message = _truncate(record.message);
   final data = record.data != null
-      ? stringifyObjectForLogging(record.data, indent)
+      ? _truncate(stringifyObjectForLogging(record.data, indent))
       : null;
 
   final rawColor = _levelColors[record.level];
@@ -243,12 +245,12 @@ void printLogPretty(LogRecord record, [void Function(String) print = print]) {
   final time = formatTime(Instant.now().dateTimeInLocalZone.time);
 
   // Header
-  final messageFirstLinebreakIndex = record.message.indexOf('\n');
+  final messageFirstLinebreakIndex = message.indexOf('\n');
   final title = messageFirstLinebreakIndex >= 0
-      ? record.message.substring(0, messageFirstLinebreakIndex)
-      : record.message;
+      ? message.substring(0, messageFirstLinebreakIndex)
+      : message;
   final firstContent = messageFirstLinebreakIndex >= 0
-      ? record.message
+      ? message
             .substring(messageFirstLinebreakIndex + 1)
             .splitMapJoin('\n', onNonMatch: color)
       : '';
@@ -281,6 +283,17 @@ void printLogPretty(LogRecord record, [void Function(String) print = print]) {
 
   print(output.toString().trimRight());
 }
+
+/// Cuts off a [text] that would drown the other logs, e.g., a whole file.
+String _truncate(String text) {
+  final omittedLength = text.length - _maxSectionLength;
+  if (omittedLength <= 0) return text;
+
+  return '${text.substring(0, _maxSectionLength)}\n'
+      '… $omittedLength more characters';
+}
+
+const _maxSectionLength = 10000;
 
 /// Formats a [Trace] so that it can be properly aligned while also having a
 /// clickable link to the source.

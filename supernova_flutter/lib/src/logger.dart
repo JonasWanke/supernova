@@ -1,6 +1,6 @@
 import 'package:debug_overlay/debug_overlay.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:platformx/platformx.dart';
 import 'package:supernova/supernova.dart';
 
 final logs = LogCollection(onlyStoreLogsInDebugMode: false);
@@ -9,7 +9,7 @@ void initLogging() {
   logListeners = [
     // Don't log to Android's system log in production because that can be read
     // by other apps.
-    if (isInDebugMode || !PlatformX.isAndroid)
+    if (isInDebugMode || defaultTargetPlatform != .android)
       (record) => printLogPretty(record, debugPrint),
   ];
 

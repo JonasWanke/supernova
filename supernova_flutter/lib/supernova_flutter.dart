@@ -66,7 +66,6 @@ export 'src/navigation.dart';
 export 'src/padding.dart';
 export 'src/pages/coming_soon.dart';
 export 'src/pages/not_found.dart';
-export 'src/platform.dart';
 export 'src/preferences.dart';
 export 'src/scroll_controller.dart';
 export 'src/sliver.dart';

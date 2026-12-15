@@ -8,10 +8,10 @@ typedef JsonObject = Map<String, dynamic>;
 typedef JsonArray = List<dynamic>;
 
 typedef FromJson<T> = T Function(Json json);
-typedef FromJsonMap<T extends Object> = T Function(JsonObject json);
-typedef FromNullableJsonMap<T extends Object> = T? Function(JsonObject? it);
-typedef FromJsonList<T extends Object> = T Function(JsonArray json);
-typedef FromNullableJsonList<T extends Object> = T? Function(JsonArray? it);
+typedef FromJsonObject<T extends Object> = T Function(JsonObject json);
+typedef FromNullableJsonObject<T extends Object> = T? Function(JsonObject? it);
+typedef FromJsonArray<T extends Object> = T Function(JsonArray json);
+typedef FromNullableJsonArray<T extends Object> = T? Function(JsonArray? it);
 
 abstract interface class ToJson {
   Json toJson();
@@ -22,7 +22,7 @@ abstract interface class ToJsonString implements ToJson {
   String toJson();
 }
 
-abstract interface class ToJsonMap implements ToJson {
+abstract interface class ToJsonObject implements ToJson {
   @override
   JsonObject toJson();
 }
@@ -65,13 +65,14 @@ extension EnumSetToJsonSupernova<T extends EnumJson> on Set<T> {
   List<String> toJson() => map((it) => it.toJson()).toList();
 }
 
-extension FromJsonMapNullableSupernova<T extends Object> on FromJsonMap<T> {
-  FromNullableJsonMap<T> get orNull =>
+extension FromJsonObjectNullableSupernova<T extends Object>
+    on FromJsonObject<T> {
+  FromNullableJsonObject<T> get orNull =>
       (it) => it == null ? null : this(it);
 }
 
-extension FromJsonListNullableSupernova<T extends Object> on FromJsonList<T> {
-  FromNullableJsonList<T> get orNull =>
+extension FromJsonArrayNullableSupernova<T extends Object> on FromJsonArray<T> {
+  FromNullableJsonArray<T> get orNull =>
       (it) => it == null ? null : this(it);
 }
 

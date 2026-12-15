@@ -37,6 +37,11 @@ extension ToJsonStringIterableToJsonSupernova<T extends ToJsonString>
   List<String> toJson() => map((it) => it.toJson()).toList();
 }
 
+extension ToJsonObjectIterableToJsonSupernova<T extends ToJsonObject>
+    on Iterable<T> {
+  List<JsonObject> toJson() => map((it) => it.toJson()).toList();
+}
+
 // Map
 extension IdMapToJsonSupernova<T extends ToJson> on IdMap<T> {
   JsonObject toJson() =>

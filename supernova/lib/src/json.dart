@@ -8,13 +8,23 @@ typedef JsonObject = Map<String, dynamic>;
 typedef JsonArray = List<dynamic>;
 
 typedef FromJson<T> = T Function(Json json);
+typedef FromJsonInt<T extends Object> = T Function(int json);
+typedef FromNullableJsonInt<T extends Object> = T? Function(int? json);
+typedef FromJsonString<T extends Object> = T Function(String json);
+typedef FromNullableJsonString<T extends Object> = T? Function(String? json);
 typedef FromJsonObject<T extends Object> = T Function(JsonObject json);
-typedef FromNullableJsonObject<T extends Object> = T? Function(JsonObject? it);
+typedef FromNullableJsonObject<T extends Object> =
+    T? Function(JsonObject? json);
 typedef FromJsonArray<T extends Object> = T Function(JsonArray json);
-typedef FromNullableJsonArray<T extends Object> = T? Function(JsonArray? it);
+typedef FromNullableJsonArray<T extends Object> = T? Function(JsonArray? json);
 
 abstract interface class ToJson {
   Json toJson();
+}
+
+abstract interface class ToJsonInt implements ToJson {
+  @override
+  int toJson();
 }
 
 abstract interface class ToJsonString implements ToJson {
@@ -30,6 +40,10 @@ abstract interface class ToJsonObject implements ToJson {
 // Iterable
 extension ToJsonIterableToJsonSupernova<T extends ToJson> on Iterable<T> {
   JsonArray toJson() => map((it) => it.toJson()).toList();
+}
+
+extension ToJsonIntIterableToJsonSupernova<T extends ToJsonInt> on Iterable<T> {
+  List<int> toJson() => map((it) => it.toJson()).toList();
 }
 
 extension ToJsonStringIterableToJsonSupernova<T extends ToJsonString>
@@ -70,15 +84,26 @@ extension EnumSetToJsonSupernova<T extends EnumJson> on Set<T> {
   List<String> toJson() => map((it) => it.toJson()).toList();
 }
 
+extension FromJsonIntNullableSupernova<T extends Object> on FromJsonInt<T> {
+  FromNullableJsonInt<T> get orNull =>
+      (json) => json == null ? null : this(json);
+}
+
+extension FromJsonStringNullableSupernova<T extends Object>
+    on FromJsonString<T> {
+  FromNullableJsonString<T> get orNull =>
+      (json) => json == null ? null : this(json);
+}
+
 extension FromJsonObjectNullableSupernova<T extends Object>
     on FromJsonObject<T> {
   FromNullableJsonObject<T> get orNull =>
-      (it) => it == null ? null : this(it);
+      (json) => json == null ? null : this(json);
 }
 
 extension FromJsonArrayNullableSupernova<T extends Object> on FromJsonArray<T> {
   FromNullableJsonArray<T> get orNull =>
-      (it) => it == null ? null : this(it);
+      (json) => json == null ? null : this(json);
 }
 
 // Utils

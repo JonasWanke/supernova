@@ -68,7 +68,7 @@ Map<Id<K>, T> idMapFromJson<K, T extends Object>(
 ) => json.map((key, value) => MapEntry(Id(key), fromJson(value)));
 
 // Enum
-mixin EnumJson on Enum {
+mixin EnumJson on Enum implements ToJsonString {
   static T fromJson<T extends Enum>(List<T> values, String json) =>
       values.byName(json);
   static T? fromJsonOrNull<T extends Enum>(List<T> values, String? json) =>
@@ -77,11 +77,8 @@ mixin EnumJson on Enum {
   static Set<T> setFromJson<T extends Enum>(List<T> values, JsonArray json) =>
       json.cast<String>().map((it) => fromJson(values, it)).toSet();
 
+  @override
   String toJson() => name;
-}
-
-extension EnumSetToJsonSupernova<T extends EnumJson> on Set<T> {
-  List<String> toJson() => map((it) => it.toJson()).toList();
 }
 
 extension FromJsonIntNullableSupernova<T extends Object> on FromJsonInt<T> {

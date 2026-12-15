@@ -57,9 +57,10 @@ extension ToJsonObjectIterableToJsonSupernova<T extends ToJsonObject>
 }
 
 // Map
-extension IdMapToJsonSupernova<T extends ToJson> on IdMap<T> {
+extension MapToJsonSupernova<K extends ToJsonString, V extends ToJson?>
+    on Map<K, V> {
   JsonObject toJson() =>
-      map((key, value) => MapEntry(key.value, value.toJson()));
+      map((key, value) => MapEntry(key.toJson(), value?.toJson()));
 }
 
 Map<Id<K>, T> idMapFromJson<K, T extends Object>(

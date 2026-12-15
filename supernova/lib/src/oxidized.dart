@@ -18,12 +18,12 @@ extension ResultSupernova<T extends Object, E extends Object> on Result<T, E> {
 extension ResultJsonSupernova<T extends ToJson, E extends ToJson>
     on Result<T, E> {
   static Result<T, E> fromJson<T extends Object, E extends Object>(
-    Map<String, dynamic> json,
-    T Function(dynamic json) okFromJson,
-    E Function(dynamic json) errorFromJson,
+    JsonObject json,
+    FromJson<T> okFromJson,
+    FromJson<E> errorFromJson,
   ) {
     final type = json['type'] as String;
-    final dynamic value = json['value'];
+    final Json value = json['value'];
     return switch (type) {
       'ok' => Result.ok(okFromJson(value)),
       'error' => Result.err(errorFromJson(value)),
@@ -31,7 +31,7 @@ extension ResultJsonSupernova<T extends ToJson, E extends ToJson>
     };
   }
 
-  Map<String, dynamic> toJson() {
+  JsonObject toJson() {
     return {
       'type': isOk() ? 'ok' : 'error',
       'value': mapOrElse((it) => it.toJson(), (it) => it.toJson()),

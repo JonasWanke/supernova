@@ -37,5 +37,5 @@ DiagnosticLevel _loggerToDiagnosticLevel(LogLevel level) => switch (level) {
   .info => .info,
   .config => .info,
   .debug => .debug,
-  .trace => .hint,
+  .trace => .fine,
 };

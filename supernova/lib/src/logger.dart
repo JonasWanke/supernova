@@ -138,6 +138,15 @@ class LogRecord {
       stackTrace = _traceFromStackTrace(level, stackTrace),
       zone = Zone.current;
 
+  const LogRecord.raw({
+    required this.level,
+    required this.message,
+    required this.instant,
+    this.data,
+    this.stackTrace,
+    required this.zone,
+  });
+
   static Trace? _traceFromStackTrace(LogLevel level, StackTrace? stackTrace) {
     var actualStackTrace = stackTrace != null ? Trace.from(stackTrace) : null;
     if (actualStackTrace == null && level >= LogLevel.error) {

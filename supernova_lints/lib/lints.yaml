@@ -291,7 +291,7 @@ linter:
 
 plugins:
   leancode_lint:
-    version: ^27.0.0
+    version: ^28.0.0
     diagnostics:
       # We want e, st instead of err, st
       catch_parameter_names: false

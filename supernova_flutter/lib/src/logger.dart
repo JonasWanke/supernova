@@ -16,21 +16,25 @@ void initLogging() {
   DebugOverlay.appendTool(LogsDebugTool(logs));
 
   logListeners.add((it) {
-    final log = Log(
-      level: _loggerToDiagnosticLevel(it.level),
-      timestamp: it.instant.asCoreDateTimeInLocalZone,
-      message: it.message,
-      error: it.data,
-      stackTrace: it.stackTrace,
-    );
-
     // We can't add logs during the build phase in case the debug overlay is
     // currently open.
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) => logs.add(log));
+    WidgetsBinding.instance.addPostFrameCallback(
+      (timeStamp) => logs.add(it.toDebugOverlayLog()),
+    );
   });
 }
 
-DiagnosticLevel _loggerToDiagnosticLevel(LogLevel level) => switch (level) {
+extension LogRecordToDebugOverlayLog on LogRecord {
+  Log toDebugOverlayLog() => Log(
+    level: _toDiagnosticLevel(level),
+    timestamp: instant.asCoreDateTimeInLocalZone,
+    message: message,
+    error: data,
+    stackTrace: stackTrace,
+  );
+}
+
+DiagnosticLevel _toDiagnosticLevel(LogLevel level) => switch (level) {
   .wtf => .error,
   .error => .error,
   .warning => .warning,

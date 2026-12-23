@@ -144,14 +144,7 @@ class LogRecord {
       actualStackTrace = Trace.current(11);
     }
 
-    const membersToFold = {
-      // From the backend
-      'RequestContext._trace.<fn>.<fn>',
-      'TraceId.traceSpan',
-      'Logger.traceAsync',
-      'RequestContext.trace',
-      'RequestContext.capture',
-    };
+    const membersToFold = {'TraceId.traceSpan', 'Logger.traceAsync'};
     actualStackTrace = actualStackTrace
         ?.foldFrames((it) => membersToFold.contains(it.member))
         .terse;

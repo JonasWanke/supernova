@@ -10,7 +10,7 @@ abstract class BaseRefresher<T> {
 }
 
 class Refresher<T> extends BaseRefresher<T> {
-  Refresher(this.action, {this.parent});
+  new(this.action, {this.parent});
 
   final AsyncValueGetter<T> action;
   final BaseRefresher<T>? parent;
@@ -52,7 +52,7 @@ class Refresher<T> extends BaseRefresher<T> {
 }
 
 class _MapRefresher<T, R> extends BaseRefresher<R> {
-  _MapRefresher(this.base, {required this.mapper});
+  new(this.base, {required this.mapper});
 
   final BaseRefresher<T> base;
   final Mapper<T, R> mapper;

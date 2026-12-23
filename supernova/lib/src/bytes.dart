@@ -6,10 +6,10 @@ import 'package:meta/meta.dart';
 
 @immutable
 class Bytes {
-  const Bytes(this.data);
+  const new(this.data);
 
-  factory Bytes.fromList(List<int> data) => Bytes(Uint8List.fromList(data));
-  factory Bytes.fromJson(String json) => Bytes(base64Decode(json));
+  factory fromList(List<int> data) => Bytes(Uint8List.fromList(data));
+  factory fromJson(String json) => Bytes(base64Decode(json));
 
   final Uint8List data;
 

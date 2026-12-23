@@ -104,8 +104,11 @@ class Logger {
 }
 
 typedef LogListener = void Function(LogRecord);
-typedef TraceListener =
-    void Function(String message, TimeDelta start, TimeDelta end);
+typedef TraceListener = void Function(
+  String message,
+  TimeDelta start,
+  TimeDelta end,
+);
 
 /// See `/docs/logging.md` for descriptions of these levels.
 enum LogLevel {
@@ -117,7 +120,7 @@ enum LogLevel {
   error('⛔'),
   wtf('👾');
 
-  const LogLevel(this.emoji);
+  new(this.emoji);
 
   final String emoji;
 
@@ -132,13 +135,13 @@ enum LogLevel {
 }
 
 class LogRecord {
-  LogRecord(LogLevel level, this.message, [this.data, StackTrace? stackTrace])
+  new(LogLevel level, this.message, [this.data, StackTrace? stackTrace])
     : level = data is AssertionError ? LogLevel.wtf : level,
       instant = Instant.now(),
       stackTrace = _traceFromStackTrace(level, stackTrace),
       zone = Zone.current;
 
-  const LogRecord.raw({
+  const new raw({
     required this.level,
     required this.message,
     required this.instant,

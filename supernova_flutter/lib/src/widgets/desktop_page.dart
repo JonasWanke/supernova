@@ -7,7 +7,7 @@ class DesktopPage extends StatelessWidget {
   // If put inside [SliverPadding], [SliverFillRemaining] fills the remaining
   // space _plus_ padding. Therefore, we add the padding inside the non-sliver
   // widget.
-  DesktopPage({
+  new({
     super.key,
     required this.title,
     this.actions = const [],
@@ -16,7 +16,7 @@ class DesktopPage extends StatelessWidget {
   }) : builder = ((horizontalMargin) => SliverToBoxAdapter(
          child: Padding(padding: _getPadding(horizontalMargin), child: child),
        ));
-  DesktopPage.center({
+  new center({
     super.key,
     required this.title,
     this.actions = const [],
@@ -30,7 +30,7 @@ class DesktopPage extends StatelessWidget {
          ),
        ));
 
-  DesktopPage.sliver({
+  new sliver({
     super.key,
     required this.title,
     this.actions = const [],

@@ -10,13 +10,12 @@ part 'async.freezed.dart';
 
 @freezed
 class Snapshot<T> with _$Snapshot<T> {
-  const factory Snapshot.loading() = _LoadingSnapshot;
-  const factory Snapshot.success(T data) = _SuccessSnapshot;
-  const factory Snapshot.error(Object? error, StackTrace stackTrace) =
-      _ErrorSnapshot;
-  const Snapshot._();
+  const factory loading() = _LoadingSnapshot;
+  const factory success(T data) = _SuccessSnapshot;
+  const factory error(Object? error, StackTrace stackTrace) = _ErrorSnapshot;
+  const new _();
 
-  factory Snapshot.fromAsyncSnapshot(AsyncSnapshot<T> snapshot) {
+  factory fromAsyncSnapshot(AsyncSnapshot<T> snapshot) {
     if (snapshot.connectionState == ConnectionState.waiting) {
       return const Snapshot.loading();
     } else if (snapshot.hasError) {
@@ -57,7 +56,7 @@ class Snapshot<T> with _$Snapshot<T> {
 typedef SnapshotWidgetBuilder<T> = Mapper<Snapshot<T>, Widget>;
 
 class SnapshotWidget<T> extends StatelessWidget {
-  const SnapshotWidget(
+  const new(
     this.snapshot, {
     super.key,
     this.isSliver = false,
@@ -175,7 +174,7 @@ Snapshot<T> useFuture<T>(
 }
 
 class FutureBuilder<T> extends HookWidget {
-  const FutureBuilder(
+  const new(
     this.getFuture, {
     super.key,
     required this.keys,
@@ -217,7 +216,7 @@ Snapshot<T> useStream<T>(
 }
 
 class StreamBuilder<T> extends HookWidget {
-  const StreamBuilder(
+  const new(
     this.getStream, {
     super.key,
     required this.keys,
@@ -267,7 +266,7 @@ T useValueStream<T>(
 }
 
 class ValueStreamBuilder<T> extends HookWidget {
-  const ValueStreamBuilder(
+  const new(
     this.getStream, {
     super.key,
     required this.keys,

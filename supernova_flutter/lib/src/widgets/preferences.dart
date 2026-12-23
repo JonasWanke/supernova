@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 class SwitchPreferenceTile extends StatelessWidget {
-  const SwitchPreferenceTile(
+  const new(
     this.preference, {
     super.key,
     this.isEnabled = true,

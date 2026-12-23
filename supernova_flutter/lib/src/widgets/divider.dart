@@ -1,11 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class SupernovaDivider extends StatelessWidget {
-  const SupernovaDivider({
-    super.key,
-    this.size = 48,
-    this.axis = Axis.horizontal,
-  });
+  const new({super.key, this.size = 48, this.axis = Axis.horizontal});
 
   final double size;
   final Axis axis;

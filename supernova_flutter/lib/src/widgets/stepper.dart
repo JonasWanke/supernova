@@ -12,7 +12,7 @@ class CommonStepState {
 }
 
 abstract class StepState {
-  StepState.use(this.common);
+  new use(this.common);
 
   final CommonStepState common;
 
@@ -27,7 +27,7 @@ abstract class StepState {
 
 @immutable
 class Stepper<S extends StepState> {
-  const Stepper._(
+  const new _(
     this.context, {
     required this.scaffoldMessengerKey,
     required this.pageController,

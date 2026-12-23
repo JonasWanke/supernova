@@ -11,10 +11,7 @@ typedef AsyncItemGetter<K extends Object, T extends Object> =
 /// [T] is the type of the items, and [K] is the type inside their [Id]s
 /// (usually the same type).
 class CachedSparseCollection<K extends Object, T extends Object> {
-  CachedSparseCollection({
-    required this._idFromItem,
-    required this._getFromApi,
-  });
+  new({required this._idFromItem, required this._getFromApi});
 
   final Mapper<T, Id<K>> _idFromItem;
   final AsyncItemGetter<K, T> _getFromApi;
@@ -63,7 +60,7 @@ class CachedSparseCollection<K extends Object, T extends Object> {
 
 class CachedCollection<K extends Object, T extends Object>
     extends CachedSparseCollection<K, T> {
-  CachedCollection({
+  new({
     required super.idFromItem,
     required this._getAllFromApi,
     required super.getFromApi,

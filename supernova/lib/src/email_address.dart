@@ -5,8 +5,8 @@ import 'validation.dart';
 
 @immutable
 class EmailAddress implements Validatable {
-  const EmailAddress(this.value);
-  factory EmailAddress.fromJson(String json) => EmailAddress(json);
+  const new(this.value);
+  factory fromJson(String json) => EmailAddress(json);
 
   static bool isValid(String value) => EmailValidator.validate(value);
 

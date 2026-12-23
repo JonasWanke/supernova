@@ -37,7 +37,7 @@ RebuildState useRebuildRequest() {
 }
 
 class RebuildState {
-  RebuildState._({
+  new _({
     required this.wasRequested,
     required this.isFirstBuild,
     required this.request,
@@ -57,7 +57,7 @@ TickerProvider useTickerProvider({List<Object?>? keys}) {
 }
 
 class _TickerProviderHook extends Hook<TickerProvider> {
-  const _TickerProviderHook([List<Object?>? keys]) : super(keys: keys);
+  const new([List<Object?>? keys]) : super(keys: keys);
 
   @override
   _TickerProviderHookState createState() => _TickerProviderHookState();

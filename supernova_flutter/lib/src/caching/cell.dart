@@ -6,7 +6,7 @@ import 'refresher.dart';
 
 /// Like [CachedCell], but without an `update(…)` method to update the API.
 class ApiReadonlyCachedCell<T extends Object> {
-  ApiReadonlyCachedCell({required this._getFromApi});
+  new({required this._getFromApi});
 
   final AsyncValueGetter<T> _getFromApi;
 
@@ -31,9 +31,9 @@ class ApiReadonlyCachedCell<T extends Object> {
 
 abstract class CachedCell<T extends Object, U extends Object>
     extends ApiReadonlyCachedCell<T> {
-  CachedCell._({required super.getFromApi, required this._updateApi});
+  new _({required super.getFromApi, required this._updateApi});
 
-  factory CachedCell.asymmetric({
+  factory asymmetric({
     required AsyncValueGetter<T> getFromApi,
     required AsyncValueSetter<U> updateApi,
   }) = _AsymmetricCachedCell;
@@ -51,8 +51,7 @@ abstract class CachedCell<T extends Object, U extends Object>
 /// A [CachedCell] where data loaded from and sent to the server (`T` and `U`)
 /// are the same.
 class _SymmetricCachedCell<T extends Object> extends CachedCell<T, T> {
-  _SymmetricCachedCell({required super.getFromApi, required super.updateApi})
-    : super._();
+  new({required super.getFromApi, required super.updateApi}) : super._();
 
   @override
   Future<void> update(T update) async {
@@ -65,8 +64,7 @@ class _SymmetricCachedCell<T extends Object> extends CachedCell<T, T> {
 /// are different.
 class _AsymmetricCachedCell<T extends Object, U extends Object>
     extends CachedCell<T, U> {
-  _AsymmetricCachedCell({required super.getFromApi, required super.updateApi})
-    : super._();
+  new({required super.getFromApi, required super.updateApi}) : super._();
 
   @override
   Future<void> update(U update) async {

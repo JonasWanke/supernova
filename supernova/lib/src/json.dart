@@ -13,8 +13,9 @@ typedef FromNullableJsonInt<T extends Object> = T? Function(int? json);
 typedef FromJsonString<T extends Object> = T Function(String json);
 typedef FromNullableJsonString<T extends Object> = T? Function(String? json);
 typedef FromJsonObject<T extends Object> = T Function(JsonObject json);
-typedef FromNullableJsonObject<T extends Object> =
-    T? Function(JsonObject? json);
+typedef FromNullableJsonObject<T extends Object> = T? Function(
+  JsonObject? json,
+);
 typedef FromJsonArray<T extends Object> = T Function(JsonArray json);
 typedef FromNullableJsonArray<T extends Object> = T? Function(JsonArray? json);
 

@@ -6,7 +6,7 @@ import 'package:supernova/supernova.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
 class InstantWidget extends StatelessWidget {
-  const InstantWidget(
+  const new(
     this.instant, {
     super.key,
     this.formatter,

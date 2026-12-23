@@ -85,7 +85,7 @@ extension UriSupernova on Uri {
 }
 
 class FileJsonConverter extends JsonConverter<File, String> {
-  const FileJsonConverter();
+  const new();
 
   @override
   File fromJson(String json) => File(json);
@@ -94,7 +94,7 @@ class FileJsonConverter extends JsonConverter<File, String> {
 }
 
 class DirectoryJsonConverter extends JsonConverter<Directory, String> {
-  const DirectoryJsonConverter();
+  const new();
 
   @override
   Directory fromJson(String json) => Directory(json);

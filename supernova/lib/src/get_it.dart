@@ -5,7 +5,7 @@ import '../supernova.dart';
 final services = LoggingGetIt(GetIt.instance);
 
 class LoggingGetIt {
-  LoggingGetIt(this.getIt);
+  new(this.getIt);
 
   final GetIt getIt;
 

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class EmptyStatePageContent extends StatelessWidget {
-  const EmptyStatePageContent(this.text, {super.key});
+  const new(this.text, {super.key});
 
   final String text;
 

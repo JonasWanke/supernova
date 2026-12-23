@@ -10,8 +10,9 @@ extension L10nStringSupernova on L10nString {
       getValue(context.locale.asIntlLocale);
 }
 
-typedef SupernovaL10nStringGetter =
-    String Function(SupernovaLocalizations l10n);
+typedef SupernovaL10nStringGetter = String Function(
+  SupernovaLocalizations l10n,
+);
 
 extension on Locale {
   intl.Locale get asIntlLocale {
@@ -25,7 +26,7 @@ extension on Locale {
 
 class SupernovaLocalizationsDelegate
     extends LocalizationsDelegate<SupernovaLocalizations> {
-  const SupernovaLocalizationsDelegate();
+  const new();
 
   static const delegates = [
     ...GlobalMaterialLocalizations.delegates,
@@ -61,7 +62,7 @@ extension BuildContextSupernovaLocalizations on BuildContext {
 
 @immutable
 abstract class SupernovaLocalizations {
-  const SupernovaLocalizations();
+  const new();
 
   // All messages are ordered alphabetically.
 
@@ -139,7 +140,7 @@ abstract class SupernovaLocalizations {
 }
 
 class SupernovaLocalizationDe extends SupernovaLocalizations {
-  const SupernovaLocalizationDe();
+  const new();
 
   @override
   String get actionCancel => 'Abbrechen';
@@ -341,7 +342,7 @@ class SupernovaLocalizationDe extends SupernovaLocalizations {
 }
 
 class SupernovaLocalizationEn extends SupernovaLocalizations {
-  const SupernovaLocalizationEn();
+  const new();
 
   @override
   String get actionCancel => 'Cancel';

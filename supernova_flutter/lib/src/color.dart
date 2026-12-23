@@ -15,7 +15,7 @@ extension RgbColorSupernova on RgbColor {
 }
 
 class ColorJsonConverter extends JsonConverter<Color, String> {
-  const ColorJsonConverter();
+  const new();
 
   @override
   Color fromJson(String json) {

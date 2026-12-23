@@ -29,7 +29,7 @@ extension ValidationErrorsExtension on ValidationErrors {
 
 @immutable
 abstract class Validatable {
-  const Validatable();
+  const new();
 
   @useResult
   ValidationErrors validate();
@@ -297,27 +297,25 @@ abstract final class Is {
 
 @freezed
 class ValidationError with _$ValidationError {
-  const factory ValidationError.field(
-    String fieldName,
-    ValidationErrors errors,
-  ) = FieldValidationError;
+  const factory field(String fieldName, ValidationErrors errors) =
+      FieldValidationError;
 
-  const factory ValidationError.listItem(int index, ValidationErrors errors) =
+  const factory listItem(int index, ValidationErrors errors) =
       ListItemValidationError;
 
-  const factory ValidationError.setItem(dynamic item, ValidationErrors errors) =
+  const factory setItem(dynamic item, ValidationErrors errors) =
       SetItemValidationError;
 
-  const factory ValidationError.mapKey(dynamic key, ValidationErrors errors) =
+  const factory mapKey(dynamic key, ValidationErrors errors) =
       MapKeyValidationError;
-  const factory ValidationError.mapValue(dynamic key, ValidationErrors errors) =
+  const factory mapValue(dynamic key, ValidationErrors errors) =
       MapValueValidationError;
 
-  const factory ValidationError.notEqual(dynamic actual, dynamic expected) =
+  const factory notEqual(dynamic actual, dynamic expected) =
       NotEqualValidationError;
-  const factory ValidationError.custom(String message) = CustomValidationError;
+  const factory custom(String message) = CustomValidationError;
 
-  const ValidationError._();
+  const new _();
 
   @override
   String toString() {

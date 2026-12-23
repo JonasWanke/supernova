@@ -6,12 +6,12 @@ part 'https_url.freezed.dart';
 
 @Freezed(fromJson: false, toJson: false)
 abstract class HttpsUrl with _$HttpsUrl implements Validatable {
-  const factory HttpsUrl(Uri value) = _HttpsUrl;
-  const HttpsUrl._();
+  const factory(Uri value) = _HttpsUrl;
+  const new _();
 
-  factory HttpsUrl.fromJson(String json) => HttpsUrl.parse(json);
+  factory fromJson(String json) => HttpsUrl.parse(json);
 
-  factory HttpsUrl.parse(String url) =>
+  factory parse(String url) =>
       tryParse(url) ?? (throw ArgumentError('Invalid URL: `$url`.'));
   static HttpsUrl? parseOrNull(String? url) =>
       url == null ? null : HttpsUrl.parse(url);

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class HelpIcon extends StatelessWidget {
-  const HelpIcon({super.key, required this.tooltip});
+  const new({super.key, required this.tooltip});
 
   final String tooltip;
 

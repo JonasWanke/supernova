@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'validation.dart';
@@ -9,6 +9,7 @@ part of 'validation.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$ValidationError {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationError);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ValidationError);
 }
 
 
@@ -207,7 +208,7 @@ return custom(_that.message);case _:
 
 
 class FieldValidationError extends ValidationError {
-  const FieldValidationError(this.fieldName, final  ValidationErrors errors): _errors = errors,super._();
+  const FieldValidationError(this.fieldName,  ValidationErrors errors): _errors = errors,super._();
   
 
  final  String fieldName;
@@ -229,12 +230,14 @@ $FieldValidationErrorCopyWith<FieldValidationError> get copyWith => _$FieldValid
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldValidationError&&(identical(other.fieldName, fieldName) || other.fieldName == fieldName)&&const DeepCollectionEquality().equals(other._errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FieldValidationError&&(identical(other.fieldName, fieldName) || other.fieldName == fieldName)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fieldName,const DeepCollectionEquality().hash(_errors));
+int get hashCode {
+    return Object.hash(runtimeType,fieldName,const DeepCollectionEquality().hash(_errors));
+}
 
 
 
@@ -277,7 +280,7 @@ as ValidationErrors,
 
 
 class ListItemValidationError extends ValidationError {
-  const ListItemValidationError(this.index, final  ValidationErrors errors): _errors = errors,super._();
+  const ListItemValidationError(this.index,  ValidationErrors errors): _errors = errors,super._();
   
 
  final  int index;
@@ -299,12 +302,14 @@ $ListItemValidationErrorCopyWith<ListItemValidationError> get copyWith => _$List
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListItemValidationError&&(identical(other.index, index) || other.index == index)&&const DeepCollectionEquality().equals(other._errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ListItemValidationError&&(identical(other.index, index) || other.index == index)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,index,const DeepCollectionEquality().hash(_errors));
+int get hashCode {
+    return Object.hash(runtimeType,index,const DeepCollectionEquality().hash(_errors));
+}
 
 
 
@@ -347,7 +352,7 @@ as ValidationErrors,
 
 
 class SetItemValidationError extends ValidationError {
-  const SetItemValidationError(this.item, final  ValidationErrors errors): _errors = errors,super._();
+  const SetItemValidationError(this.item,  ValidationErrors errors): _errors = errors,super._();
   
 
  final  dynamic item;
@@ -369,12 +374,14 @@ $SetItemValidationErrorCopyWith<SetItemValidationError> get copyWith => _$SetIte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SetItemValidationError&&const DeepCollectionEquality().equals(other.item, item)&&const DeepCollectionEquality().equals(other._errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetItemValidationError&&const DeepCollectionEquality().equals(other.item, item)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(item),const DeepCollectionEquality().hash(_errors));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(item),const DeepCollectionEquality().hash(_errors));
+}
 
 
 
@@ -417,7 +424,7 @@ as ValidationErrors,
 
 
 class MapKeyValidationError extends ValidationError {
-  const MapKeyValidationError(this.key, final  ValidationErrors errors): _errors = errors,super._();
+  const MapKeyValidationError(this.key,  ValidationErrors errors): _errors = errors,super._();
   
 
  final  dynamic key;
@@ -439,12 +446,14 @@ $MapKeyValidationErrorCopyWith<MapKeyValidationError> get copyWith => _$MapKeyVa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MapKeyValidationError&&const DeepCollectionEquality().equals(other.key, key)&&const DeepCollectionEquality().equals(other._errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MapKeyValidationError&&const DeepCollectionEquality().equals(other.key, key)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(key),const DeepCollectionEquality().hash(_errors));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(key),const DeepCollectionEquality().hash(_errors));
+}
 
 
 
@@ -487,7 +496,7 @@ as ValidationErrors,
 
 
 class MapValueValidationError extends ValidationError {
-  const MapValueValidationError(this.key, final  ValidationErrors errors): _errors = errors,super._();
+  const MapValueValidationError(this.key,  ValidationErrors errors): _errors = errors,super._();
   
 
  final  dynamic key;
@@ -509,12 +518,14 @@ $MapValueValidationErrorCopyWith<MapValueValidationError> get copyWith => _$MapV
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MapValueValidationError&&const DeepCollectionEquality().equals(other.key, key)&&const DeepCollectionEquality().equals(other._errors, _errors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MapValueValidationError&&const DeepCollectionEquality().equals(other.key, key)&&const DeepCollectionEquality().equals(other.errors, _errors));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(key),const DeepCollectionEquality().hash(_errors));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(key),const DeepCollectionEquality().hash(_errors));
+}
 
 
 
@@ -573,12 +584,14 @@ $NotEqualValidationErrorCopyWith<NotEqualValidationError> get copyWith => _$NotE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotEqualValidationError&&const DeepCollectionEquality().equals(other.actual, actual)&&const DeepCollectionEquality().equals(other.expected, expected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NotEqualValidationError&&const DeepCollectionEquality().equals(other.actual, actual)&&const DeepCollectionEquality().equals(other.expected, expected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(actual),const DeepCollectionEquality().hash(expected));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(actual),const DeepCollectionEquality().hash(expected));
+}
 
 
 
@@ -636,12 +649,14 @@ $CustomValidationErrorCopyWith<CustomValidationError> get copyWith => _$CustomVa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomValidationError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomValidationError&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode {
+    return Object.hash(runtimeType,message);
+}
 
 
 

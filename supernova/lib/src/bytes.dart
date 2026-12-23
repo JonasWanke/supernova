@@ -5,13 +5,9 @@ import 'package:collection/collection.dart';
 import 'package:meta/meta.dart';
 
 @immutable
-class Bytes {
-  const new(this.data);
-
+class const Bytes(final Uint8List data) {
   factory fromList(List<int> data) => Bytes(Uint8List.fromList(data));
   factory fromJson(String json) => Bytes(base64Decode(json));
-
-  final Uint8List data;
 
   int get length => data.length;
 

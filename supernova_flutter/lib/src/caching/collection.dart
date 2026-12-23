@@ -10,12 +10,10 @@ typedef AsyncItemGetter<K extends Object, T extends Object> =
 ///
 /// [T] is the type of the items, and [K] is the type inside their [Id]s
 /// (usually the same type).
-class CachedSparseCollection<K extends Object, T extends Object> {
-  new({required this._idFromItem, required this._getFromApi});
-
-  final Mapper<T, Id<K>> _idFromItem;
-  final AsyncItemGetter<K, T> _getFromApi;
-
+class CachedSparseCollection<K extends Object, T extends Object>({
+  required final Mapper<T, Id<K>> _idFromItem,
+  required final AsyncItemGetter<K, T> _getFromApi,
+}) {
   final _behaviorSubject = BehaviorSubject<Map<Id<K>, T>>();
   Map<Id<K>, T> get _value => _behaviorSubject.valueOrNull ?? {};
   set _value(Map<Id<K>, T> value) => _behaviorSubject.value = value;
@@ -58,16 +56,11 @@ class CachedSparseCollection<K extends Object, T extends Object> {
   Future<void> dispose() => _behaviorSubject.close();
 }
 
-class CachedCollection<K extends Object, T extends Object>
-    extends CachedSparseCollection<K, T> {
-  new({
-    required super.idFromItem,
-    required this._getAllFromApi,
-    required super.getFromApi,
-  });
-
-  final AsyncValueGetter<List<T>> _getAllFromApi;
-
+class CachedCollection<K extends Object, T extends Object>({
+  required super.idFromItem,
+  required final AsyncValueGetter<List<T>> _getAllFromApi,
+  required super.getFromApi,
+}) extends CachedSparseCollection<K, T> {
   late final _refresher = Refresher(() async {
     final data = await _getAllFromApi();
     _behaviorSubject.add(data.associateBy(_idFromItem));

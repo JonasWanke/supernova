@@ -2,9 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../localization.dart';
 
-class ComingSoonPage extends StatelessWidget {
-  const new({super.key});
-
+class const ComingSoonPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(

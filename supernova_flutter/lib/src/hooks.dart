@@ -36,18 +36,12 @@ RebuildState useRebuildRequest() {
   );
 }
 
-class RebuildState {
-  new _({
-    required this.wasRequested,
-    required this.isFirstBuild,
-    required this.request,
-  });
-
-  final bool wasRequested;
-  final bool isFirstBuild;
+class RebuildState._({
+  required final bool wasRequested,
+  required final bool isFirstBuild,
+  required final VoidCallback request,
+}) {
   bool get wasRequestedOrIsFirstBuild => wasRequested || isFirstBuild;
-
-  final VoidCallback request;
 }
 
 TickerProvider useTickerProvider({List<Object?>? keys}) {
@@ -56,8 +50,9 @@ TickerProvider useTickerProvider({List<Object?>? keys}) {
   );
 }
 
-class _TickerProviderHook extends Hook<TickerProvider> {
-  const new([List<Object?>? keys]) : super(keys: keys);
+class const _TickerProviderHook([List<Object?>? keys])
+    extends Hook<TickerProvider> {
+  this : super(keys: keys);
 
   @override
   _TickerProviderHookState createState() => _TickerProviderHookState();

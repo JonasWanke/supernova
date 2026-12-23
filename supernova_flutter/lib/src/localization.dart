@@ -24,10 +24,8 @@ extension on Locale {
   }
 }
 
-class SupernovaLocalizationsDelegate
+class const SupernovaLocalizationsDelegate()
     extends LocalizationsDelegate<SupernovaLocalizations> {
-  const new();
-
   static const delegates = [
     ...GlobalMaterialLocalizations.delegates,
     SupernovaLocalizationsDelegate(),
@@ -61,9 +59,7 @@ extension BuildContextSupernovaLocalizations on BuildContext {
 }
 
 @immutable
-abstract class SupernovaLocalizations {
-  const new();
-
+abstract class const SupernovaLocalizations() {
   // All messages are ordered alphabetically.
 
   String get actionCancel;
@@ -139,9 +135,7 @@ abstract class SupernovaLocalizations {
   String get unknown;
 }
 
-class SupernovaLocalizationDe extends SupernovaLocalizations {
-  const new();
-
+class const SupernovaLocalizationDe() extends SupernovaLocalizations {
   @override
   String get actionCancel => 'Abbrechen';
   @override
@@ -341,9 +335,7 @@ class SupernovaLocalizationDe extends SupernovaLocalizations {
   String get unknown => 'unbekannt';
 }
 
-class SupernovaLocalizationEn extends SupernovaLocalizations {
-  const new();
-
+class const SupernovaLocalizationEn() extends SupernovaLocalizations {
   @override
   String get actionCancel => 'Cancel';
   @override

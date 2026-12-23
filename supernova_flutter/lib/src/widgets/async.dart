@@ -9,11 +9,10 @@ import '../localization.dart';
 part 'async.freezed.dart';
 
 @freezed
-class Snapshot<T> with _$Snapshot<T> {
+class const Snapshot<T>._() with _$Snapshot<T> {
   const factory loading() = _LoadingSnapshot;
   const factory success(T data) = _SuccessSnapshot;
   const factory error(Object? error, StackTrace stackTrace) = _ErrorSnapshot;
-  const new _();
 
   factory fromAsyncSnapshot(AsyncSnapshot<T> snapshot) {
     if (snapshot.connectionState == ConnectionState.waiting) {
@@ -55,21 +54,15 @@ class Snapshot<T> with _$Snapshot<T> {
 
 typedef SnapshotWidgetBuilder<T> = Mapper<Snapshot<T>, Widget>;
 
-class SnapshotWidget<T> extends StatelessWidget {
-  const new(
-    this.snapshot, {
-    super.key,
-    this.isSliver = false,
-    this.wrapLoadingError,
-    this.progressIndicatorSize,
-    required this.builder,
-  }) : assert(!isSliver || wrapLoadingError == null);
-
-  final Snapshot<T> snapshot;
-  final bool isSliver;
-  final Mapper<Widget, Widget>? wrapLoadingError;
-  final double? progressIndicatorSize;
-  final DataWidgetBuilder<T> builder;
+class const SnapshotWidget<T>(
+  final Snapshot<T> snapshot, {
+  super.key,
+  final bool isSliver = false,
+  final Mapper<Widget, Widget>? wrapLoadingError,
+  final double? progressIndicatorSize,
+  required final DataWidgetBuilder<T> builder,
+}) extends StatelessWidget {
+  this : assert(!isSliver || wrapLoadingError == null);
 
   @override
   Widget build(BuildContext context) {
@@ -173,18 +166,12 @@ Snapshot<T> useFuture<T>(
   return Snapshot.fromAsyncSnapshot(asyncSnapshot);
 }
 
-class FutureBuilder<T> extends HookWidget {
-  const new(
-    this.getFuture, {
-    super.key,
-    required this.keys,
-    required this.builder,
-  });
-
-  final ValueGetter<Future<T>> getFuture;
-  final List<Object?> keys;
-  final SnapshotWidgetBuilder<T> builder;
-
+class const FutureBuilder<T>(
+  final ValueGetter<Future<T>> getFuture, {
+  super.key,
+  required final List<Object?> keys,
+  required final SnapshotWidgetBuilder<T> builder,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final snapshot = useFuture(getFuture, keys: keys);
@@ -215,18 +202,12 @@ Snapshot<T> useStream<T>(
   return Snapshot.fromAsyncSnapshot(asyncSnapshot);
 }
 
-class StreamBuilder<T> extends HookWidget {
-  const new(
-    this.getStream, {
-    super.key,
-    required this.keys,
-    required this.builder,
-  });
-
-  final ValueGetter<Stream<T>> getStream;
-  final List<Object?> keys;
-  final SnapshotWidgetBuilder<T> builder;
-
+class const StreamBuilder<T>(
+  final ValueGetter<Stream<T>> getStream, {
+  super.key,
+  required final List<Object?> keys,
+  required final SnapshotWidgetBuilder<T> builder,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final snapshot = useStream(getStream, keys: keys);
@@ -265,18 +246,12 @@ T useValueStream<T>(
   return value.value;
 }
 
-class ValueStreamBuilder<T> extends HookWidget {
-  const new(
-    this.getStream, {
-    super.key,
-    required this.keys,
-    required this.builder,
-  });
-
-  final ValueGetter<ValueStream<T>> getStream;
-  final List<Object?> keys;
-  final Widget Function(T) builder;
-
+class const ValueStreamBuilder<T>(
+  final ValueGetter<ValueStream<T>> getStream, {
+  super.key,
+  required final List<Object?> keys,
+  required final Widget Function(T) builder,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final value = useValueStream(getStream, keys: keys);

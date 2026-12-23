@@ -5,11 +5,9 @@ import 'package:supernova/supernova.dart'
 import 'refresher.dart';
 
 /// Like [CachedCell], but without an `update(…)` method to update the API.
-class ApiReadonlyCachedCell<T extends Object> {
-  new({required this._getFromApi});
-
-  final AsyncValueGetter<T> _getFromApi;
-
+class ApiReadonlyCachedCell<T extends Object>({
+  required final AsyncValueGetter<T> _getFromApi,
+}) {
   final _behaviorSubject = BehaviorSubject<T?>.seeded(null);
   late final _refresher = Refresher(() async {
     final data = await _getFromApi();
@@ -29,10 +27,10 @@ class ApiReadonlyCachedCell<T extends Object> {
   Future<void> dispose() => _behaviorSubject.close();
 }
 
-abstract class CachedCell<T extends Object, U extends Object>
-    extends ApiReadonlyCachedCell<T> {
-  new _({required super.getFromApi, required this._updateApi});
-
+abstract class CachedCell<T extends Object, U extends Object>._({
+  required super.getFromApi,
+  required final AsyncValueSetter<U> _updateApi,
+}) extends ApiReadonlyCachedCell<T> {
   factory asymmetric({
     required AsyncValueGetter<T> getFromApi,
     required AsyncValueSetter<U> updateApi,
@@ -43,15 +41,16 @@ abstract class CachedCell<T extends Object, U extends Object>
     required AsyncValueSetter<T> updateApi,
   }) => _SymmetricCachedCell(getFromApi: getFromApi, updateApi: updateApi);
 
-  final AsyncValueSetter<U> _updateApi;
-
   Future<void> update(U update);
 }
 
 /// A [CachedCell] where data loaded from and sent to the server (`T` and `U`)
 /// are the same.
-class _SymmetricCachedCell<T extends Object> extends CachedCell<T, T> {
-  new({required super.getFromApi, required super.updateApi}) : super._();
+class _SymmetricCachedCell<T extends Object>({
+  required super.getFromApi,
+  required super.updateApi,
+}) extends CachedCell<T, T> {
+  this : super._();
 
   @override
   Future<void> update(T update) async {
@@ -62,9 +61,11 @@ class _SymmetricCachedCell<T extends Object> extends CachedCell<T, T> {
 
 /// A [CachedCell] where data loaded from (`T`) and sent to the server (`U`)
 /// are different.
-class _AsymmetricCachedCell<T extends Object, U extends Object>
-    extends CachedCell<T, U> {
-  new({required super.getFromApi, required super.updateApi}) : super._();
+class _AsymmetricCachedCell<T extends Object, U extends Object>({
+  required super.getFromApi,
+  required super.updateApi,
+}) extends CachedCell<T, U> {
+  this : super._();
 
   @override
   Future<void> update(U update) async {

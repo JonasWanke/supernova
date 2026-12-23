@@ -111,7 +111,7 @@ typedef TraceListener = void Function(
 );
 
 /// See `/docs/logging.md` for descriptions of these levels.
-enum LogLevel {
+enum LogLevel(final String emoji) {
   trace('💤'),
   debug('👌'),
   config('📐'),
@@ -119,10 +119,6 @@ enum LogLevel {
   warning('⚠️'),
   error('⛔'),
   wtf('👾');
-
-  new(this.emoji);
-
-  final String emoji;
 
   static LogLevel get min => LogLevel.values.first;
   static LogLevel get max => LogLevel.values.last;
@@ -134,21 +130,23 @@ enum LogLevel {
   int compareTo(LogLevel other) => index - other.index;
 }
 
-class LogRecord {
-  new(LogLevel level, this.message, [this.data, StackTrace? stackTrace])
-    : level = data is AssertionError ? LogLevel.wtf : level,
-      instant = Instant.now(),
-      stackTrace = _traceFromStackTrace(level, stackTrace),
-      zone = Zone.current;
-
-  const new raw({
-    required this.level,
-    required this.message,
-    required this.instant,
-    this.data,
-    this.stackTrace,
-    required this.zone,
-  });
+class const LogRecord.raw({
+  required final LogLevel level,
+  required final String message,
+  required final Instant instant,
+  final Object? data,
+  final Trace? stackTrace,
+  required final Zone zone,
+}) {
+  new(LogLevel level, String message, [Object? data, StackTrace? stackTrace])
+    : this.raw(
+        level: data is AssertionError ? LogLevel.wtf : level,
+        message: message,
+        instant: Instant.now(),
+        data: data,
+        stackTrace: _traceFromStackTrace(level, stackTrace),
+        zone: Zone.current,
+      );
 
   static Trace? _traceFromStackTrace(LogLevel level, StackTrace? stackTrace) {
     var actualStackTrace = stackTrace != null ? Trace.from(stackTrace) : null;
@@ -166,13 +164,6 @@ class LogRecord {
     }
     return actualStackTrace;
   }
-
-  final LogLevel level;
-  final String message;
-  final Instant instant;
-  final Object? data;
-  final Trace? stackTrace;
-  final Zone zone;
 }
 
 // Pretty printing

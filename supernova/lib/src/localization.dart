@@ -5,8 +5,8 @@ import 'package:meta/meta.dart';
 import 'iterable.dart';
 
 @immutable
-class L10nString {
-  const new(this.values) : assert(values.length > 0);
+class const L10nString(final Map<Locale, String> values) {
+  this : assert(values.length > 0);
   factory from({String? de, String? en}) {
     final entries = {'de': de, 'en': en}.entries
         .where((it) => it.value != null)
@@ -16,8 +16,6 @@ class L10nString {
         .toMap();
     return L10nString(entries);
   }
-
-  final Map<Locale, String> values;
 
   String getValue(Locale locale) {
     // Exact match

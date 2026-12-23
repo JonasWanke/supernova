@@ -9,12 +9,10 @@ abstract class BaseRefresher<T> {
       _MapRefresher(this, mapper: mapper);
 }
 
-class Refresher<T> extends BaseRefresher<T> {
-  new(this.action, {this.parent});
-
-  final AsyncValueGetter<T> action;
-  final BaseRefresher<T>? parent;
-
+class Refresher<T>(
+  final AsyncValueGetter<T> action, {
+  final BaseRefresher<T>? parent,
+}) extends BaseRefresher<T> {
   Completer<T>? _refreshCompleter;
   Completer<T>? _nextRefreshCompleter;
 
@@ -51,12 +49,10 @@ class Refresher<T> extends BaseRefresher<T> {
   }
 }
 
-class _MapRefresher<T, R> extends BaseRefresher<R> {
-  new(this.base, {required this.mapper});
-
-  final BaseRefresher<T> base;
-  final Mapper<T, R> mapper;
-
+class _MapRefresher<T, R>(
+  final BaseRefresher<T> base, {
+  required final Mapper<T, R> mapper,
+}) extends BaseRefresher<R> {
   @override
   Future<R>? get _currentFuture => base._currentFuture?.then(mapper);
 

@@ -14,9 +14,7 @@ extension RgbColorSupernova on RgbColor {
   Color get asColor => Color.fromARGB(255, r.toInt(), g.toInt(), b.toInt());
 }
 
-class ColorJsonConverter extends JsonConverter<Color, String> {
-  const new();
-
+class const ColorJsonConverter() extends JsonConverter<Color, String> {
   @override
   Color fromJson(String json) {
     assert(json.length == 7);

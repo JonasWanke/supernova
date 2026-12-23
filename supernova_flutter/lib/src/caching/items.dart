@@ -4,11 +4,9 @@ import 'package:supernova/supernova.dart';
 ///
 /// Whenever an item is requested, its current value has to be supplied so that
 /// other listeners are updated as well.
-class CachedItems<K extends Object, T extends Object> {
-  new({required this._idFromItem});
-
-  final Mapper<T, K> _idFromItem;
-
+class CachedItems<K extends Object, T extends Object>({
+  required final Mapper<T, K> _idFromItem,
+}) {
   final _behaviorSubject = BehaviorSubject<Map<K, T>>.seeded({});
 
   void update(T item) => _behaviorSubject.value = _behaviorSubject.value

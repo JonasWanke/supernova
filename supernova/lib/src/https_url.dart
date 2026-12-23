@@ -5,9 +5,8 @@ import 'validation.dart';
 part 'https_url.freezed.dart';
 
 @Freezed(fromJson: false, toJson: false)
-abstract class HttpsUrl with _$HttpsUrl implements Validatable {
+abstract class const HttpsUrl._() with _$HttpsUrl implements Validatable {
   const factory(Uri value) = _HttpsUrl;
-  const new _();
 
   factory fromJson(String json) => HttpsUrl.parse(json);
 

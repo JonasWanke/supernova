@@ -4,13 +4,10 @@ import 'package:meta/meta.dart';
 import 'validation.dart';
 
 @immutable
-class EmailAddress implements Validatable {
-  const new(this.value);
+class const EmailAddress(final String value) implements Validatable {
   factory fromJson(String json) => EmailAddress(json);
 
   static bool isValid(String value) => EmailValidator.validate(value);
-
-  final String value;
 
   @override
   ValidationErrors validate() {

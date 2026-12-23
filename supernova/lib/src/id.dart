@@ -4,16 +4,13 @@ import 'json.dart';
 
 @immutable
 @sealed
-class Id<T> implements Comparable<Id<T>>, ToJsonString {
-  const new(this.value);
-
+class const Id<T>(final String value)
+    implements Comparable<Id<T>>, ToJsonString {
   static Id<T>? fromStringOrNull<T>(String? value) =>
       value == null ? null : Id(value);
 
   // ignore: sort_constructors_first
   factory fromJson(String json) => Id(json);
-
-  final String value;
 
   Id<R> cast<R>() => Id(value);
 

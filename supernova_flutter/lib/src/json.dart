@@ -1,9 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:supernova/supernova.dart';
 
-class EdgeInsetsJsonConverter implements JsonConverter<EdgeInsets, JsonObject> {
-  const new();
-
+class const EdgeInsetsJsonConverter()
+    implements JsonConverter<EdgeInsets, JsonObject> {
   @override
   EdgeInsets fromJson(JsonObject json) {
     return EdgeInsets.fromLTRB(

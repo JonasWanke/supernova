@@ -11,11 +11,7 @@ class CommonStepState {
   VoidCallback get showNextStep => _showNextStep;
 }
 
-abstract class StepState {
-  new use(this.common);
-
-  final CommonStepState common;
-
+abstract class StepState.use(final CommonStepState common) {
   final formKey = useGlobalKey<FormState>();
   bool validate() => formKey.currentState!.validate();
   String? extraValidation(BuildContext context) => null;
@@ -26,15 +22,13 @@ abstract class StepState {
 }
 
 @immutable
-class Stepper<S extends StepState> {
-  const new _(
-    this.context, {
-    required this.scaffoldMessengerKey,
-    required this.pageController,
-    required this.currentIndex,
-    required this.states,
-  });
-
+class const Stepper<S extends StepState>._(
+  final BuildContext context, {
+  required final GlobalKey<ScaffoldMessengerState>? scaffoldMessengerKey,
+  required final PageController pageController,
+  required final int currentIndex,
+  required final List<S> states,
+}) {
   static Stepper<S> use<S extends StepState>(
     List<S> states, {
     GlobalKey<ScaffoldMessengerState>? scaffoldMessengerKey,
@@ -56,15 +50,8 @@ class Stepper<S extends StepState> {
     return stepper;
   }
 
-  final BuildContext context;
-  final GlobalKey<ScaffoldMessengerState>? scaffoldMessengerKey;
-
-  final PageController pageController;
-
-  final List<S> states;
   int get stepCount => states.length;
 
-  final int currentIndex;
   bool get isFirstStep => currentIndex == 0;
   bool get isLastStep => currentIndex == states.lastIndex;
   S get currentState => states[currentIndex];

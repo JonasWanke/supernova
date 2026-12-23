@@ -1,17 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supernova/supernova.dart';
 
-class AdaptivePage extends StatelessWidget {
-  const new({super.key, this.isFullwidth = false, required this.builder});
-
+class const AdaptivePage({
+  super.key,
+  final bool isFullwidth = false,
+  required final AdaptivePageBodyBuilder builder,
+}) extends StatelessWidget {
   static const navigationDrawerWidth = 256.0;
   static const _breakpointS = 600.0;
   static const _marginXs = 16.0;
   static const _marginS = 32.0;
   static const _marginMax = 200.0;
-
-  final bool isFullwidth;
-  final AdaptivePageBodyBuilder builder;
 
   @override
   Widget build(BuildContext context) {

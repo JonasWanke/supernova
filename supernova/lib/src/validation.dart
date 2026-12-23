@@ -28,9 +28,7 @@ extension ValidationErrorsExtension on ValidationErrors {
 }
 
 @immutable
-abstract class Validatable {
-  const new();
-
+abstract class const Validatable() {
   @useResult
   ValidationErrors validate();
 }
@@ -296,7 +294,7 @@ abstract final class Is {
 }
 
 @freezed
-class ValidationError with _$ValidationError {
+class const ValidationError._() with _$ValidationError {
   const factory field(String fieldName, ValidationErrors errors) =
       FieldValidationError;
 
@@ -314,8 +312,6 @@ class ValidationError with _$ValidationError {
   const factory notEqual(dynamic actual, dynamic expected) =
       NotEqualValidationError;
   const factory custom(String message) = CustomValidationError;
-
-  const new _();
 
   @override
   String toString() {

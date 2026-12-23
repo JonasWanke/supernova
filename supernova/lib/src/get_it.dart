@@ -4,11 +4,7 @@ import '../supernova.dart';
 
 final services = LoggingGetIt(GetIt.instance);
 
-class LoggingGetIt {
-  new(this.getIt);
-
-  final GetIt getIt;
-
+class LoggingGetIt(final GetIt getIt) {
   T call<T extends Object>({dynamic param, String? instanceName}) =>
       getIt(param1: param, instanceName: instanceName);
   T? maybeGet<T extends Object>({dynamic param, String? instanceName}) =>

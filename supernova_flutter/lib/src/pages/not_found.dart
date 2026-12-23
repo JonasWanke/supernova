@@ -4,11 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../localization.dart';
 import '../widgets/desktop_page.dart';
 
-class DesktopNotFoundPage extends StatelessWidget {
-  const new(this.uri, {super.key});
-
-  final Uri uri;
-
+class const DesktopNotFoundPage(final Uri uri, {super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DesktopPage.center(
@@ -18,21 +15,13 @@ class DesktopNotFoundPage extends StatelessWidget {
   }
 }
 
-class NotFoundPage extends StatelessWidget {
-  const new(this.uri, {super.key});
-
-  final Uri uri;
-
+class const NotFoundPage(final Uri uri, {super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Scaffold(body: _NotFoundPageContent(uri));
 }
 
-class _NotFoundPageContent extends StatelessWidget {
-  const new(this.uri);
-
-  final Uri uri;
-
+class const _NotFoundPageContent(final Uri uri) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(

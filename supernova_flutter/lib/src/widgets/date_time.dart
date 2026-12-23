@@ -5,20 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supernova/supernova.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
-class InstantWidget extends StatelessWidget {
-  const new(
-    this.instant, {
-    super.key,
-    this.formatter,
-    this.isSelectable = false,
-    this.textStyle,
-  });
-
-  final Instant instant;
-  final Formatter<String>? formatter;
-  final bool isSelectable;
-  final TextStyle? textStyle;
-
+class const InstantWidget(
+  final Instant instant, {
+  super.key,
+  final Formatter<String>? formatter,
+  final bool isSelectable = false,
+  final TextStyle? textStyle,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(

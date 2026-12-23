@@ -1,22 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
-class SwitchPreferenceTile extends StatelessWidget {
-  const new(
-    this.preference, {
-    super.key,
-    this.isEnabled = true,
-    required this.title,
-    this.description,
-    this.onChanged,
-  });
-
-  final Preference<bool> preference;
-  final bool isEnabled;
-  final String title;
-  final Widget? description;
-  final ValueChanged<bool>? onChanged;
-
+class const SwitchPreferenceTile(
+  final Preference<bool> preference, {
+  super.key,
+  final bool isEnabled = true,
+  required final String title,
+  final Widget? description,
+  final ValueChanged<bool>? onChanged,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PreferenceBuilder(
